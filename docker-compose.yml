@@ -1,0 +1,17 @@
+services:
+  ssh-mcp-server:
+    build: .
+    container_name: ssh-mcp-server
+    restart: unless-stopped
+    ports:
+      - "${MCP_HTTP_PORT:-18080}:18080"
+    environment:
+      MCP_HTTP_HOST: "0.0.0.0"
+      MCP_HTTP_PORT: "18080"
+      MCP_HTTP_PATH: "${MCP_HTTP_PATH:-/mcp}"
+      MCP_HTTP_AUTH_TOKEN: "${MCP_HTTP_AUTH_TOKEN:-}"
+      MCP_HTTP_ALLOWED_ORIGINS: "${MCP_HTTP_ALLOWED_ORIGINS:-}"
+      SSH_MCP_CONFIG_FILE: "/config/servers.conf"
+      SSH_MCP_KEYS_DIR: "/config/keys"
+    volumes:
+      - ./config:/config

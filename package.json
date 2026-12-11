@@ -1,0 +1,19 @@
+{
+  "name": "ssh-mcp-server",
+  "version": "2.0.0",
+  "description": "SSH MCP gateway over Streamable HTTP with tmux-backed background tasks, safe file editing, and resumable rsync transfers",
+  "main": "scripts/streamable-http-bridge.js",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node scripts/streamable-http-bridge.js",
+    "test": "node --test scripts/timeout-regression-test.js && node scripts/file-md5-regression-test.js && node scripts/file-directory-regression-test.js",
+    "test:smoke": "node scripts/http-smoke-test.js"
+  },
+  "dependencies": {
+    "socks": "^2.8.10",
+    "ssh2": "^1.17.0"
+  }
+}
